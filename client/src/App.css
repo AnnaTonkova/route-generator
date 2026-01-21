@@ -1,0 +1,366 @@
+:root {
+    --bg: #0b1220;
+    --panel: rgba(255, 255, 255, 0.07);
+    --panel2: rgba(255, 255, 255, 0.1);
+    --text: rgba(255, 255, 255, 0.92);
+    --muted: rgba(255, 255, 255, 0.7);
+    --border: rgba(255, 255, 255, 0.14);
+    --shadow: 0 16px 40px rgba(0, 0, 0, 0.38);
+    --radius: 18px;
+    --gap: 14px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    color: var(--text);
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    background: radial-gradient(1100px 700px at 15% 10%, rgba(70, 110, 255, 0.18), transparent 60%),
+        radial-gradient(900px 600px at 85% 20%, rgba(255, 90, 160, 0.12), transparent 55%), var(--bg);
+}
+
+.app {
+    height: 100%;
+    display: grid;
+    grid-template-columns: 390px 1fr;
+    gap: var(--gap);
+    padding: var(--gap);
+}
+
+.panel {
+    border: 1px solid var(--border);
+    background: linear-gradient(180deg, var(--panel), rgba(255, 255, 255, 0.03));
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 14px;
+    overflow: auto;
+}
+
+.mapArea {
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    position: relative;
+    min-height: 320px;
+}
+
+.leaflet-container {
+    height: 100%;
+    width: 100%;
+}
+
+.mapRoot {
+    height: 100%;
+    width: 100%;
+}
+
+.panelHeader {
+    margin-bottom: 10px;
+}
+.title {
+    margin: 6px 0 6px;
+    font-size: 18px;
+    font-weight: 800;
+}
+.subtitle {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.card {
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 12px;
+    margin: 12px 0;
+}
+.cardTitle {
+    margin: 0 0 10px;
+    font-size: 14px;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.88);
+}
+
+.label {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    margin: 8px 0 6px;
+}
+
+.input {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: rgba(0, 0, 0, 0.18);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 10px 12px;
+    outline: none;
+}
+.input:focus {
+    border-color: rgba(130, 170, 255, 0.55);
+    box-shadow: 0 0 0 3px rgba(130, 170, 255, 0.16);
+}
+
+.inline {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    align-items: center;
+}
+
+.grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.mt {
+    margin-top: 10px;
+}
+
+.btnRow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.btn {
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text);
+    padding: 10px 12px;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: transform 0.08s ease, background 0.15s ease;
+    font-weight: 700;
+}
+.btn:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+.btn:active {
+    transform: translateY(1px);
+}
+
+.btnPrimary {
+    background: rgba(90, 140, 255, 0.26);
+    border-color: rgba(120, 160, 255, 0.35);
+}
+.btnSecondary {
+    background: rgba(255, 255, 255, 0.1);
+}
+.btnDanger {
+    background: rgba(255, 80, 110, 0.2);
+    border-color: rgba(255, 80, 110, 0.3);
+}
+
+.pillList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.pill {
+    border: 1px solid var(--border);
+    background: rgba(0, 0, 0, 0.18);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 8px 10px;
+    font-size: 13px;
+}
+.pillClickable {
+    cursor: pointer;
+    user-select: none;
+}
+.pillActive {
+    background: rgba(90, 140, 255, 0.22);
+    border-color: rgba(120, 160, 255, 0.35);
+}
+
+.hint {
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.divider {
+    height: 1px;
+    background: var(--border);
+    margin: 12px 0;
+    opacity: 0.8;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+.stat {
+    border: 1px solid var(--border);
+    background: rgba(0, 0, 0, 0.14);
+    border-radius: 14px;
+    padding: 10px;
+    font-size: 13px;
+}
+
+.instructions {
+    max-height: 220px;
+    overflow: auto;
+    display: grid;
+    gap: 8px;
+}
+.instructionItem {
+    border: 1px solid var(--border);
+    background: rgba(0, 0, 0, 0.14);
+    border-radius: 12px;
+    padding: 10px;
+    font-size: 12.5px;
+}
+.instructionMeta {
+    opacity: 0.7;
+    margin-left: 6px;
+}
+
+.error {
+    color: #ffb4b4;
+    border: 1px solid rgba(255, 80, 110, 0.35);
+    background: rgba(255, 80, 110, 0.12);
+    padding: 10px 12px;
+    border-radius: 12px;
+}
+
+.savedList {
+    display: grid;
+    gap: 10px;
+}
+
+.savedItem {
+    border: 1px solid var(--border);
+    background: rgba(0, 0, 0, 0.14);
+    border-radius: 14px;
+    padding: 10px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+}
+.savedName {
+    font-weight: 800;
+    font-size: 13.5px;
+}
+.savedActions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.mapHint {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    padding: 10px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: rgba(0, 0, 0, 0.28);
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 12px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 500;
+}
+
+@media (max-width: 920px) {
+    .app {
+        display: block;
+        height: 100%;
+        padding: 0;
+    }
+
+    .mapArea {
+        position: fixed;
+        inset: 0;
+        pointer-events: auto;
+        border: none;
+        box-shadow: none;
+        border-radius: 0;
+        z-index: 1;
+    }
+
+    .panel {
+        position: fixed;
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        top: auto;
+
+        max-height: 33vh;
+        overflow: auto;
+
+        z-index: 9999;
+
+        border-radius: 20px;
+        padding: 12px;
+
+        background: rgba(15, 23, 42, 0.92);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+
+        touch-action: pan-y;
+        -ms-touch-action: pan-y;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+        pointer-events: auto;
+
+        padding-bottom: calc(12px + env(safe-area-inset-bottom));
+    }
+
+    .panel::before {
+        content: "";
+        display: block;
+        width: 52px;
+        height: 5px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.25);
+        margin: 2px auto 10px;
+    }
+
+    .grid2 {
+        grid-template-columns: 1fr;
+    }
+    .btnRow {
+        grid-template-columns: 1fr;
+    }
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .mapHint {
+        top: 12px;
+        bottom: auto;
+    }
+
+    .leaflet-control,
+    .leaflet-top,
+    .leaflet-bottom {
+        z-index: 200;
+    }
+}
+
+@media (max-width: 920px) {
+    .panel * {
+        pointer-events: auto;
+    }
+}
